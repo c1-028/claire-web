@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment bench | Vectolume</title>
+<link rel="stylesheet" href="fieldwork.css">
+<script src="physics.js" defer></script>
+<script src="equipment-art.js" defer></script>
+<script src="assembly.js" defer></script>
+<script src="trial.js" defer></script>
+<script src="trolley.js" defer></script>
+<script src="scenes.js" defer></script>
+<script src="bench-actions.js" defer></script>
+<script src="bench-render.js" defer></script>
+<script src="instrument-controls.js" defer></script>
+<script src="lab.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Vectolume</a><nav aria-label="Main navigation"><a href="courses.html">Courses</a><a href="experiments.html" aria-current="page">Experiments</a><a href="practical.html">Practical skills</a><a href="#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<section id="lab" class="section" hidden>
+<a id="catalogue-return" href="experiments.html">Back to catalogue</a><p class="tag" id="lab-tags"></p><h1 id="lab-title" class="lab-title"></h1><p id="lab-description"></p>
+<section class="panel assembly" aria-labelledby="assembly-title">
+<h2 id="assembly-title">Build the apparatus</h2>
+<p>Drag an equipment picture onto a position in the experiment area. You can also tap a picture, then tap a position. The procedure opens here as soon as the apparatus is correctly placed.</p>
+<div class="assembly-grid" id="experiment-layout">
+<div class="experiment-area">
+<h3 id="experiment-area-title" tabindex="-1">Experiment area</h3>
+<p id="assembly-status" role="status"></p>
+<div id="equipment-board"></div>
+<div id="measurement-bench" hidden>
+<ol class="trial-steps" aria-label="Experiment procedure">
+<li id="step-prepare">Prepare</li><li id="step-run">Run and observe</li><li id="step-read">Read and record</li>
+</ol>
+<div class="live-bench"><div class="stack"><figure class="figure"><div class="apparatus-canvas">
+<canvas id="simulation" class="adjustable-ramp" width="650" height="360" role="img"></canvas>
+<button id="apparatus-action" type="button" class="apparatus-action" hidden></button>
+<button id="apparatus-read" type="button" class="apparatus-action apparatus-read" hidden></button>
+</div>
+<dl class="stopwatch-strip" id="pendulum-stopwatch" hidden>
+  <div><dt>Elapsed time</dt><dd><span id="pendulum-time">00.000</span><span class="stopwatch-unit">s</span></dd></div>
+  <div><dt>Number of oscillations</dt><dd><span id="pendulum-count">00</span><span class="stopwatch-unit">/ 10</span></dd></div>
+</dl>
+<figcaption id="sim-caption">Interactive model</figcaption></figure>
+<figure id="trolley-trace" class="figure" hidden><canvas id="trolley-plot" width="650" height="214" role="img" aria-label="Live speed versus time from release to the finish"></canvas><figcaption id="trace-caption">Speed–time trace for this run</figcaption></figure>
+</div><div class="panel live-controls"><h3>Controls</h3><fieldset id="controls"></fieldset><div class="trial-controls">
+<p id="trial-instruction" role="status"></p>
+<div class="row"><button id="trial-action" class="primary">Prepare apparatus</button><button id="reset">Reset controls</button></div>
+<progress id="trial-progress" aria-label="Trial progress" max="1" value="0" hidden></progress>
+<div id="trial-playback" class="row trial-playback" hidden>
+<button id="trial-pause" type="button">Pause</button>
+<label id="trial-review" hidden>Review the motion <input id="trial-position" type="range" min="0" max="1000" step="1" value="1000"></label>
+</div>
+<p id="trial-observation" class="numeric"></p>
+</div><p class="numeric" id="readout"></p><p class="notice" id="constraint"></p><button class="primary" id="record">Record reading</button></div></div>
+</div>
+<div class="row bench-actions" id="assembly-actions">
+<button class="primary" id="check-assembly">Check setup</button>
+<button id="clear-assembly">Clear bench</button>
+</div>
+<div class="row bench-actions" id="live-actions" hidden>
+<button id="edit-assembly">Edit apparatus</button>
+<a class="button" href="#experiment-results">View readings and graph</a>
+</div>
+</div>
+<aside id="shelf-panel"><h3>Equipment shelf</h3><div id="equipment-shelf"></div></aside>
+</div>
+</section>
+<section id="experiment-results" class="bench results" aria-label="Readings and graph" hidden>
+<div class="panel"><h3>Graph</h3><p id="graph-info"></p><figure class="figure"><canvas id="graph" width="650" height="360" role="img"></canvas></figure><p id="fit" class="numeric"></p></div>
+<div class="panel"><h3>Recorded readings</h3><p>Simulated values from the model. Readings stay in this tab. Download CSV to keep a copy.</p><div class="table" tabindex="0" aria-label="Recorded readings table"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div><div class="row"><button id="export">Download CSV</button><button id="clear">Clear readings</button></div><p id="status" role="status"></p></div>
+</section>
+<div class="panel setup" aria-labelledby="setup-title">
+<h3 id="setup-title">Experiment setup</h3>
+<div class="row">
+<label for="setup-course">Practical pathway</label>
+<select id="setup-course"><option value="0625">IGCSE 0625</option><option value="9702">AS &amp; A Level 9702</option></select>
+<button type="button" class="primary" id="auto-setup">Restore suggested values</button>
+</div>
+<dl class="variables">
+<div><dt>Change</dt><dd id="setup-change"></dd></div>
+<div><dt>Measure</dt><dd id="setup-measure"></dd></div>
+<div><dt>Keep constant</dt><dd id="setup-fixed"></dd></div>
+</dl>
+<p id="setup-plan"></p>
+<p id="setup-status" role="status"></p>
+<div class="save-panel">
+<h3>Saved setup</h3>
+<p>Keep one apparatus setup and its control values for this experiment in this browser.</p>
+<div class="row"><button id="save-setup">Save settings</button><button id="load-setup" disabled>Load saved settings</button></div>
+<p id="save-status" role="status"></p>
+</div>
+</div>
+<div class="panel" style="margin-top:1rem"><h3>Method and practical-exam guidance</h3><p id="model"></p><ol id="method"></ol><p id="ig-tip"></p><p id="as-tip"></p></div>
+</section>
+<section id="lab-missing" class="section" hidden><h1 class="page-title">Choose an experiment</h1><p>Open an experiment from the catalogue to set up the apparatus.</p><a class="button primary" href="experiments.html">Browse experiments</a></section>
+</main>
+<footer id="contact" class="site-footer"><div class="wrap">
+<div><strong>Vectolume</strong><p>Independent study resource · Simulated lab readings</p></div>
+<address><span>Claire Lu</span><a href="mailto:claire10028@gmail.com">claire10028@gmail.com</a><span><span lang="zh-CN">小红书号</span> 4959391407</span></address>
+</div></footer>
+<div class="site-watermark" aria-hidden="true">Claire Lu</div>
+</body>
+</html>

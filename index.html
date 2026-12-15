@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectolume</title>
+<link rel="stylesheet" href="fieldwork.css">
+<script src="index.js" defer></script>
+</head>
+<body class="home">
+<header><div class="wrap"><a class="brand" href="index.html" aria-current="page"><span class="mark" aria-hidden="true"></span>Vectolume</a><nav aria-label="Main navigation"><a href="courses.html">Courses</a><a href="experiments.html">Experiments</a><a href="practical.html">Practical skills</a><a href="#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<section class="home-opening" aria-labelledby="home-title">
+  <div class="home-intro">
+    <h1 id="home-title">Virtual<br>physics lab<span aria-hidden="true">.</span></h1>
+    <p>Build apparatus, run experiments, and compare your results. For Cambridge IGCSE and International AS &amp; A Level.</p>
+    <a class="button primary" href="experiments.html">Browse all experiments</a>
+  </div>
+  <div class="home-finder">
+    <form action="experiments.html" method="get" role="search" aria-label="Experiment catalogue">
+      <label for="home-query">Find an experiment</label>
+      <div class="home-search-row">
+        <input id="home-query" name="q" type="search" placeholder="e.g. refraction or density" required>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+    <ul class="home-quick-links" aria-label="Start an experiment">
+      <li><a href="lab.html?lab=motion"><span>Try the trolley lab</span><small>Motion</small></a></li>
+      <li><a href="lab.html?lab=refraction"><span>Refraction at a boundary</span><small>Optics</small></a></li>
+      <li><a href="lab.html?lab=circuit"><span>Resistors in series</span><small>Circuits</small></a></li>
+    </ul>
+  </div>
+</section>
+<section class="home-paths" aria-labelledby="pathways-title">
+  <h2 id="pathways-title">Choose your course</h2>
+  <div class="home-path-grid">
+    <a class="home-path" href="experiments.html?course=0625">
+      <span class="home-course-code">0625</span><div><h3>Cambridge IGCSE</h3><p>Practise measurement and graphing for Papers 5 and 6.</p></div>
+    </a>
+    <a class="home-path" href="experiments.html?course=9702">
+      <span class="home-course-code">9702</span><div><h3>International AS &amp; A Level</h3><p>Explore data analysis and evaluation for Papers 3 and 5.</p></div>
+    </a>
+  </div>
+</section>
+</main>
+<footer id="contact" class="site-footer"><div class="wrap">
+<div><strong>Vectolume</strong><p>Independent study resource · Simulated lab readings</p></div>
+<address><span>Claire Lu</span><a href="mailto:claire10028@gmail.com">claire10028@gmail.com</a><span><span lang="zh-CN">小红书号</span> 4959391407</span></address>
+</div></footer>
+<div class="site-watermark" aria-hidden="true">Claire Lu</div>
+</body>
+</html>
